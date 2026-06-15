@@ -1,0 +1,156 @@
+What is REST?
+
+REST (Representational State Transfer) is an architectural style for designing APIs.
+
+It uses HTTP methods:
+GET → Retrieve data
+POST → Create data
+PUT → Update data
+DELETE → Remove data
+
+REST APIs are stateless: each request is independent.
+In REST, saying an API is cacheable means that responses can be stored (cached) by the client, browser, or an intermediate proxy, and reused later without contacting the server again—provided the response is still valid.
+
+
+@RequestBody : It tells Spring: “Take the JSON coming from the request body and convert it into a Java object.”
+@PathVariable : takes value from URL and pass into method
+@Autowired used for DI , Automatically wires (injects) a bean into another bean , 
+
+What is JPA?
+Java Persistence API (JPA) is a standard specification in Java for ORM (Object-Relational Mapping).
+It defines a set of interfaces and annotations for mapping Java objects to database tables.
+JPA itself does not provide implementation — it’s just the contract.
+Examples of JPA providers: Hibernate, EclipseLink, OpenJPA.
+
+What is Hibernate?
+Hibernate is an open-source ORM framework.
+It is the most popular implementation of JPA.
+Provides extra features beyond JPA:
+Hibernate Query Language (HQL) for object-oriented queries.
+Caching mechanisms for performance.
+Support for multiple databases with minimal configuration.
+Advanced features like lazy loading, batch fetching, and criteria queries.
+
+@Controller
+Used in Spring MVC to mark a class as a web controller.
+It typically returns views (like JSP, Thymeleaf templates).
+When you return a String, Spring interprets it as a view name.
+
+@RestController
+It’s a specialized version of @Controller.
+Combines @Controller + @ResponseBody.
+Every method returns data directly (usually JSON or XML), not a view.
+Commonly used in REST APIs.
+
+REST program :
+
+@SpringBootApplication
+public class Application {
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+}
+
+@Component marks a class as a bean candidate.
+@ComponentScan makes sure Spring actually finds those candidates and creates the beans.
+@Component → You say: “This whole class is a bean.”
+@Configuration + @Bean → You say: “This class is a factory. Each method is a recipe to cook a bean.”
+
+@SpringBootApplication → Combines three annotations:
+@Configuration → Marks this class as a source of bean definitions.
+@EnableAutoConfiguration → Auto-configures Spring Boot based on dependencies.
+@ComponentScan → Scans for components (@Service, @Repository, @Controller).
+
+
+@Entity
+public class User {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String name;
+    private String email;
+}
+
+@Entity → Marks this class as a JPA entity (maps to a database table).
+@Id → Primary key.
+@GeneratedValue → Auto-generates IDs (incremental).
+Fields: id, name, email → Represent columns in the table.
+
+
+@Repository
+public interface UserRepository extends JpaRepository<User, Long> {}
+@Repository → Marks this interface as a Data Access Layer.
+JpaRepository<User, Long> → Provides built-in CRUD methods (findAll, save, deleteById).
+
+
+
+@Service
+public class UserService {
+    @Autowired
+    private UserRepository repo;
+
+    public List<User> getAllUsers() { return repo.findAll(); }
+    public User addUser(User u) { return repo.save(u); }
+    public User updateUser(Long id, User u) {
+        u.setId(id);
+        return repo.save(u);
+    }
+    public void deleteUser(Long id) { repo.deleteById(id); }
+}
+
+@Service → Marks this class as business logic layer.
+@Autowired → Injects UserRepository automatically.
+Methods:
+getAllUsers() → Fetch all users.
+addUser() → Save new user.
+updateUser() → Update existing user.
+deleteUser() → Delete user by ID.
+👉 Purpose: Encapsulates business logic and interacts with repository.
+
+
+
+@RestController
+@RequestMapping("/users")
+public class UserController {
+    private final UserService service;
+
+    public UserController(UserService service) {
+        this.service = service;
+    }
+
+    @GetMapping
+    public List<User> getUsers() { return service.getAllUsers(); }
+
+    @PostMapping
+    public User createUser(@RequestBody User user) { return service.addUser(user); }
+
+    @PutMapping("/{id}")
+    public User updateUser(@PathVariable Long id, @RequestBody User user) {
+        return service.updateUser(id, user);
+    }
+
+    @DeleteMapping("/{id}")
+    public String deleteUser(@PathVariable Long id) {
+        service.deleteUser(id);
+        return "User deleted!";
+    }
+}
+
+@RestController → Marks this class as a REST API controller (returns JSON).
+@RequestMapping("/users") → Base URL for all endpoints.
+@GetMapping → Handles GET requests → /users.
+@PostMapping → Handles POST requests → /users.
+@PutMapping("/{id}") → Handles PUT requests → /users/{id}.
+@DeleteMapping("/{id}") → Handles DELETE requests → /users/{id}.
+@RequestBody → Maps JSON request body to Java object.
+@PathVariable → Extracts values from URL path.
+
+👉 Purpose: Exposes REST endpoints to clients (Postman, frontend apps).
+
+
+
+
+
+
+
+

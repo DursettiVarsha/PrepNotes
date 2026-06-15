@@ -1,0 +1,39 @@
+SPRING boot : embedded server , Dependencies , No XML configuration 
+
+Spring Boot is an extension of the Spring framework designed to make application development easier and faster.
+
+Spring Boot is a framework built on top of Spring that simplifies Java application development by removing complex XML configurations and providing auto-configuration, embedded servers, and production-ready defaults.
+Starter Dependencies: Bundled dependencies for common use cases
+Developer Productivity: Focus shifts from infrastructure setup to business logic
+
+
+
+@Configuration  
+Marks a class as a source of bean definitions. Think of it as a replacement for XML configuration files. Inside such classes, you define beans using @Bean.
+
+@Bean  
+Declares a method that returns an object managed by the Spring container. It’s like telling Spring: “Please create and manage this object for me.”
+
+@Component  
+A generic stereotype annotation that marks a class as a Spring-managed bean. Spring automatically detects it during component scanning.
+
+@Controller, @Service, @Repository  
+Specialized forms of @Component:
+@Controller: Marks a class as a web controller (used in MVC).
+@Service: Indicates business logic classes.
+@Repository: Indicates DAO (Data Access Object) classes, with extra exception translation support.
+
+@Autowired  
+Enables automatic dependency injection. Spring looks for a matching bean and injects it into the field, constructor, or setter.
+
+@Qualifier  
+Used with @Autowired when multiple beans of the same type exist. It specifies which bean to inject by name.
+
+@Primary  
+Marks a bean as the default choice when multiple candidates exist.
+
+
+@Transactional 
+If everything executes successfully → changes are committed.
+If an exception occurs → changes are rolled back.
+

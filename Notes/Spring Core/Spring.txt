@@ -1,0 +1,77 @@
+Spring ::
+Spring is a powerful open-source framework for building modern Java applications, designed to simplify enterprise development by handling infrastructure concerns like dependency injection, data access, and transaction management. Its main advantage is that it allows developers to focus on business logic while providing flexibility, scalability, and integration with other technologies.
+
+⚡ Advantages of Spring
+1. Dependency Injection (DI)
+Promotes loose coupling between components.
+Makes applications easier to test and maintain.
+Example: Instead of manually creating objects, Spring injects them automatically.
+
+2. Aspect-Oriented Programming (AOP)
+Separates cross-cutting concerns (like logging, security, transactions).
+Keeps business logic clean and focused.
+
+3. Comprehensive Infrastructure Support
+Provides built-in support for data access (JDBC, ORM, JPA), transaction management, and messaging.
+Reduces boilerplate code significantly.
+
+4. Spring MVC & Web Development
+Offers a powerful Model-View-Controller (MVC) framework for building web applications.
+Integrates seamlessly with REST APIs and modern front-end frameworks.
+
+
+🌱 What is IoC?
+Definition: IoC is a principle where the control of object creation and dependency management is shifted (“inverted”) from the programmer to a framework (like Spring).
+Simple Idea: Instead of your code manually creating objects with new, the framework takes care of creating and supplying them when needed.
+
+Bean is just an object that is created, managed, and supplied by the IoC container.
+
+IoC Container Responsibilities
+Instantiate beans → Creates objects for you.
+Configure beans → Sets values or properties inside those objects.
+Assemble beans → Connects objects together (injects dependencies).
+
+<beans>
+    <!-- 1. Instantiate -->
+    <bean id="paymentService" class="com.example.CreditCardPaymentService"/>
+
+    <!-- 2. Configure -->
+    <bean id="emailService" class="com.example.EmailService">
+        <property name="smtpServer" value="smtp.gmail.com"/>
+    </bean>
+
+    <!-- 3. Assemble -->
+    <bean id="shoppingCart" class="com.example.ShoppingCart">
+        <constructor-arg ref="paymentService"/>
+    </bean>
+</beans>
+
+Bean Factory : Only when requested (getBean())
+ApplicationContext : created as soon as the ApplicationContext loads
+
+
+<beans>
+    <!-- Define Student bean with setter injection -->
+    <bean id="student" class="com.example.Student">
+        <property name="name" value="Chandra"/>
+        <property name="age" value="25"/>
+    </bean>
+</beans>    
+
+
+<beans>
+    <!-- Bean for PaymentService -->
+    <bean id="paymentService" class="com.example.CreditCardPaymentService"/>
+    <!-- Bean for ShoppingCart with constructor injection -->
+    <bean id="shoppingCart" class="com.example.ShoppingCart">
+        <constructor-arg ref="paymentService"/>
+    </bean>
+</beans>
+
+@Autowired is a Spring annotation used to automatically inject dependencies into a class.
+
+When you use autowire="byType" in your XML bean definition, Spring looks at the type of the property in your class (for example, PaymentService). 
+
+<propery name'" ref="> ..  for autowire type  - multiple
+the property that bean is looking is found in some other beans with same type : byTType
+the property that one bean is looking for has the name of bean id matches with property name : byName

@@ -1,0 +1,67 @@
+Spring AOP:
+
+Aspect-Oriented Programming (AOP) in Spring Boot allows you to separate cross-cutting concerns like logging, security, and transaction management from your core business logic. 
+
+What is AOP (Aspect-Oriented Programming)?
+In normal coding, you write business logic (like adding a user).
+But sometimes you need extra tasks that cut across many methods, like:
+Logging
+Security checks
+Transaction management
+Instead of repeating this code everywhere, AOP lets you separate these cross-cutting concerns into special classes called Aspects.
+Your LoggingAspect is one such aspect.
+
+🚫 Without Aspects (Traditional Way)
+Suppose you have a UserService class like this:
+java
+package com.example.springAOP.service;
+import org.springframework.stereotype.Service;
+@Service
+public class UserService {
+
+    public String addUser(String name) {
+        // Logging before
+        System.out.println("👉 Before: About to add a user");
+
+        // Business logic
+        System.out.println("Adding user: " + name);
+
+        // Logging after
+        System.out.println("👉 After: Finished trying to add user");
+
+        // Logging return value
+        String result = "User " + name + " added successfully";
+        System.out.println("👉 AfterReturning: Method returned value = " + result);
+
+        return result;
+    }
+}
+🧩 What’s the Problem Here?
+Repetition: Every method (addUser, deleteUser, updateUser) would need the same logging lines.
+Clutter: Business logic (adding user) is mixed with logging code. Harder to read and maintain.
+Scalability issue: If tomorrow you want to change logging style (e.g., use a logger instead of System.out.println), you must edit every method.
+Cross-cutting concern: Logging is not part of the business logic, but it’s tangled inside it.
+
+
+What is an Advice?
+An advice is the actual method you write that contains the extra behavior (logging, security, etc.).
+
+public void beforeAdvice() {
+    System.out.println("👉 BeforeAdvice: About to add a user");
+}
+This is the advice method.
+
+
+What is a Pointcut?
+A pointcut is the expression that tells Spring AOP where to apply the advice.
+"execution(* com.example.springAOP.service.UserService.addUser(..))"
+
+
+JoinPoint
+A join point is the actual execution point of the method at runtime.
+In your case, when you call:
+java
+userService.addUser("Chandra");
+that moment of execution is the join point.
+👉 So join point = the event happening right now when the method runs.
+
